@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src * file: data:; media-src * file: data:;">
+  <title>Studio — Video Affiliate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <!-- Cột trái: lọc nhanh + trạng thái tài khoản -->
+  <aside class="side">
+    <div class="brand"><div class="logo">S</div>Studio</div>
+    <div class="nav on" data-filter="">▤ Tất cả job<span class="cnt" id="c-all">0</span></div>
+    <div class="nav" data-filter="dang_chay">◔ Đang chạy<span class="cnt" id="c-dang_chay">0</span></div>
+    <div class="nav" data-filter="loi">✕ Lỗi<span class="cnt" id="c-loi">0</span></div>
+    <div class="nav" data-filter="cho">○ Chờ<span class="cnt" id="c-cho">0</span></div>
+    <div class="nav" data-filter="xong">✓ Xong<span class="cnt" id="c-xong">0</span></div>
+    <div class="acc" id="acc"></div>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <span class="crumb">Job video</span>
+      <div class="head-actions">
+        <button class="btn-subtle" id="btn-add">＋ Thêm job</button>
+        <button class="btn-subtle" id="btn-export" disabled title="Có ở bước 4">⤓ Xuất Excel</button>
+        <button class="btn-subtle" id="btn-import">⤒ Nhập Excel</button>
+        <button class="btn-subtle icon" id="btn-folder" title="Mở thư mục dữ liệu">📂</button>
+        <button class="btn-solid" id="btn-run" disabled title="Có ở bước 2">▶ Chạy tự động</button>
+      </div>
+    </div>
+    <div class="bar">
+      <input id="q" placeholder="Tìm sản phẩm, mã, link…" style="width:260px">
+      <select id="f-kind" class="chip-select"><option value="">Kiểu: Tất cả</option><option value="model">Kiểu: Có người</option><option value="product">Kiểu: Chỉ SP</option></select>
+      <select id="f-year" class="chip-select"></select>
+      <span class="chip" id="chip-dur" title="Đổi trong Cài đặt">Thời lượng mặc định: <b>15s</b></span>
+      <span class="muted sum" id="sum"></span>
+    </div>
+    <div class="listwrap">
+      <table class="list">
+        <thead><tr>
+          <th class="stt">STT</th><th>Sản phẩm</th><th style="width:110px">Kiểu</th><th style="width:120px">Thời lượng</th>
+          <th style="width:130px">Tiến độ</th><th style="width:100px">Video</th><th style="width:44px"></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Popup chi tiết job -->
+<div class="scrim" id="job-dlg">
+  <div class="dlg form-dlg">
+    <div class="dhead bordered">
+      <div style="min-width:0"><div class="dtitle" id="m-title"></div><div class="sub" id="m-sub" style="margin-top:4px"></div></div>
+      <div class="dhead-actions">
+        <button class="btn-subtle" id="m-folder">📂 Thư mục</button>
+        <button class="btn-solid" id="m-retry-all" disabled title="Có ở bước 2">↻ Chạy lại cả job</button>
+        <button class="btn-ghost icon" data-close title="Đóng">✕</button>
+      </div>
+    </div>
+    <div class="dbody" id="m-body"></div>
+  </div>
+</div>
+
+<!-- Popup thêm job -->
+<div class="scrim" id="add-dlg">
+  <div class="dlg form-dlg" style="width:min(1100px,94vw);max-height:90vh">
+    <div class="dhead bordered">
+      <div><div class="dtitle">Thêm job</div><div class="dsub">Một dòng giống Excel. Có link nhân vật → Có người, không có → Chỉ SP.</div></div>
+      <div class="dhead-actions"><button class="btn-ghost icon" data-close title="Đóng">✕</button></div>
+    </div>
+    <div class="dbody">
+      <div class="field"><label>Link Shopee <span class="req">*</span></label><input id="a-shopee" placeholder="https://shopee.vn/product/…"></div>
+      <div class="field"><label>Link nhân vật</label><input id="a-model" placeholder="Link ảnh trên Drive — để trống nếu Chỉ SP"></div>
+      <div class="field"><label>Link video mẫu</label><input id="a-sample" placeholder="Facebook / TikTok / Drive — trống = ChatGPT tự lên kịch bản"></div>
+      <div class="grid2">
+        <div class="field"><label>Duration (giây)</label><input id="a-duration" type="number" min="4" max="15" step="1" placeholder="Mặc định"><span class="hint">Từ 4 đến 15 giây</span></div>
+        <div class="field"><label>Ghi chú</label><input id="a-note"></div>
+      </div>
+    </div>
+    <div class="dfoot">
+      <div class="log" id="add-log"></div>
+      <button class="btn-subtle" data-close>Huỷ</button><button class="btn-solid" id="add-save">Thêm job</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup cài đặt -->
+<div class="scrim" id="set-dlg">
+  <div class="dlg form-dlg" style="width:min(1100px,94vw);max-height:90vh">
+    <div class="dhead bordered">
+      <div><div class="dtitle">Cài đặt</div><div class="dsub">Tài khoản dùng để chạy job và giá trị mặc định.</div></div>
+      <div class="dhead-actions"><button class="btn-ghost icon" data-close title="Đóng">✕</button></div>
+    </div>
+    <div class="dbody settings">
+      <nav class="toc" id="set-toc">
+        <div class="ct">Mục lục</div>
+        <a href="#set-veo" class="tl2"><span>Veo3</span><i class="d" data-for="b-veo3"></i></a>
+        <a href="#set-gpt" class="tl2"><span>ChatGPT</span><i class="d" data-for="b-gpt"></i></a>
+        <a href="#set-drv" class="tl2"><span>Google Drive</span><i class="d" data-for="b-drive"></i></a>
+        <a href="#set-kik" class="tl2"><span>Kikivoice</span><i class="d" data-for="b-kiki"></i></a>
+        <a href="#set-logo" class="tl2"><span>Logo</span></a>
+        <a href="#set-def" class="tl2"><span>Duration</span></a>
+      </nav>
+      <div class="scards">
+        <section class="cc" id="set-veo">
+          <div class="cch"><div class="cic">▶</div><div class="cct"><div class="gt">Veo3</div><div class="hint">Tài khoản dùng để render video.</div></div><span class="cst" id="b-veo3"></span></div>
+          <div class="ccb">
+            <div class="field"><label>Tài khoản Veo3</label><select id="s-veo3" hidden></select><div class="acclist" id="l-s-veo3"></div><div class="btns"><button class="btn-subtle" hidden id="s-veo3-add">＋ Đăng nhập tài khoản mới</button></div></div>
+          </div>
+        </section>
+        <section class="cc" id="set-gpt">
+          <div class="cch"><div class="cic">✦</div><div class="cct"><div class="gt">ChatGPT</div><div class="hint">Đọc link Shopee, lọc ảnh, viết prompt. Mỗi tài khoản có link Project riêng.</div></div><span class="cst" id="b-gpt"></span></div>
+          <div class="ccb">
+            <div class="field"><label>Tài khoản ChatGPT</label><select id="s-gpt" hidden></select><div class="acclist" id="l-s-gpt"></div><div class="btns"><button class="btn-subtle" hidden id="s-gpt-add" title="Mở Chrome để đăng nhập — app tự lấy email">＋ Đăng nhập tài khoản mới</button></div></div>
+            <div class="field"><label>Link Project của tài khoản này</label><div class="row2"><input id="s-gpt-project" placeholder="https://chatgpt.com/g/g-p-…/project — để trống = chat thường"><div class="btns"><button class="btn-subtle" data-copy="s-gpt-project">Sao chép</button><button class="btn-subtle" data-openlink="s-gpt-project">Mở</button></div></div><span class="hint" id="s-gpt-project-hint"></span></div>
+          </div>
+        </section>
+        <section class="cc" id="set-drv">
+          <div class="cch"><div class="cic">△</div><div class="cct"><div class="gt">Google Drive</div><div class="hint">Tải ảnh nhân vật và upload video kết quả.</div></div><span class="cst" id="b-drive"></span></div>
+          <div class="ccb">
+            <div class="field"><label>Tài khoản Google</label><select id="s-drive" hidden></select><div class="acclist" id="l-s-drive"></div><div class="btns"><button class="btn-subtle" hidden id="s-drive-add">＋ Đăng nhập Google</button></div></div>
+            <div class="field"><label>Thư mục upload</label><div class="row2"><input id="s-drive-folder" placeholder="Link hoặc ID thư mục Drive"><div class="btns"><button class="btn-subtle" data-copy="s-drive-folder">Sao chép</button><button class="btn-subtle" id="s-drive-check">Kiểm tra</button></div></div></div>
+            <details class="oauth"><summary>Google OAuth Client <span id="b-oauth"></span></summary>
+              <div class="f2">
+                <div class="field"><label>Client ID</label><input id="s-drive-cid"></div>
+                <div class="field"><label>Client Secret</label><input id="s-drive-cs" type="password"></div>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="cc" id="set-kik">
+          <div class="cch"><div class="cic">♪</div><div class="cct"><div class="gt">Kikivoice (đổi giọng)</div><div class="hint">Bước Hậu kỳ: tách giọng, đổi giọng, ghép lại vào video.</div></div></div>
+          <div class="ccb">
+            <div class="vstate">
+              <div class="vhead"><b>Trạng thái xác minh</b><span id="b-kiki"></span></div>
+              <span class="hint" id="s-kiki-res"></span>
+              <div class="btns"><button class="btn-solid" id="s-kiki-verify">Mở Chrome để xác minh</button><button class="btn-subtle" id="s-kiki-check">Kiểm tra lại</button></div>
+              <span class="hint" id="s-kiki-note">Kiểm tra chạy ngầm (không mở Chrome, tối đa 20 giây). Nếu Cloudflare chặn, bấm "Mở Chrome để xác minh" và giải ô xác minh trong 2 phút.</span>
+            </div>
+            <div class="field"><label>File giọng mẫu</label>
+              <div class="row2"><input id="s-voice" readonly placeholder="Chưa chọn — video hoặc âm thanh có giọng muốn dùng"><button class="btn-subtle" id="s-voice-pick">Chọn file…</button></div></div>
+            <div class="field"><label>Tách nền (Demucs) <span id="b-demucs"></span></label>
+              <div class="row2"><span class="hint" id="s-demucs-txt">Tách giọng và nhạc nền.</span><button class="btn-subtle" id="s-demucs-install">Cài Demucs</button></div></div>
+          </div>
+        </section>
+        <section class="cc" id="set-logo">
+          <div class="cch"><div class="cic">▣</div><div class="cct"><div class="gt">Logo</div><div class="hint">Logo che dấu Veo3 ở góc video. Ảnh không tròn sẽ tự cắt tròn. Chọn là lưu ngay.</div></div></div>
+          <div class="ccb">
+            <div class="logo-wrap">
+              <div class="logo-prev"><img id="s-logo-prev" alt=""><div class="hint" id="s-logo-name">—</div></div>
+              <div class="logo-grid" id="s-logo-grid"></div>
+            </div>
+            <div class="btns"><button class="btn-subtle" id="s-logo-add">Thêm logo</button><button class="btn-ghost" id="s-logo-dir">Mở thư mục</button></div>
+          </div>
+        </section>
+        <section class="cc" id="set-def">
+          <div class="cch"><div class="cic">⏱</div><div class="cct"><div class="gt">Duration</div><div class="hint">Thời lượng video, 4 đến 15 giây. Dùng khi Excel để trống.</div></div></div>
+          <div class="ccb">
+            <div class="field"><label>Duration (giây)</label><input id="s-duration" type="number" min="4" max="15" step="1" style="width:140px"><span class="hint">Trên 15 giây thì job báo lỗi.</span></div>
+          </div>
+        </section>
+        <div class="spacer"></div>
+      </div>
+    </div>
+    <div class="dfoot">
+      <div class="log" id="set-log"></div>
+      <button class="btn-subtle" data-close>Huỷ</button><button class="btn-solid" id="set-save">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup chọn tài khoản (dùng chung cho Veo3, ChatGPT, Drive) -->
+<div class="scrim" id="pick-dlg">
+  <div class="dlg form-dlg" style="width:min(460px,92vw);max-height:80vh">
+    <div class="dhead bordered">
+      <div><div class="dtitle" id="pick-title">Đổi tài khoản</div><div class="dsub" id="pick-sub"></div></div>
+      <div class="dhead-actions"><button class="btn-ghost icon" data-close title="Đóng">✕</button></div>
+    </div>
+    <div class="pick-search"><input id="pick-q" placeholder="Tìm theo email…" autocomplete="off"></div>
+    <div class="dbody pick-body" id="pick-list"></div>
+    <div class="dfoot"><button class="btn-subtle" id="pick-add">＋ Đăng nhập tài khoản mới</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

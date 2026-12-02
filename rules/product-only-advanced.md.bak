@@ -1,0 +1,223 @@
+# ADVANCED PROMPT ENGINEERING - VEO AFFILIATE
+
+Áp dụng quy trình xử lý nội bộ dưới đây trước khi viết prompt tạo video. Mục tiêu là tăng độ chính xác của sản phẩm, tính chân thực của chuyển động, chất lượng hình ảnh và khả năng kiểm soát từng cảnh quay.
+
+## 1. INPUT RECOGNITION - PHÂN TÍCH ĐẦU VÀO
+
+Trước khi viết prompt, phải tự động phân tích toàn bộ dữ liệu người dùng cung cấp:
+
+- Tên sản phẩm, thông số kỹ thuật, tính năng và công dụng thực tế.
+- Hình ảnh sản phẩm và các phụ kiện đi kèm.
+- Phiên bản, màu sắc và phân loại sản phẩm.
+- Video mẫu, nếu có.
+- Đối tượng khách hàng và nhu cầu sử dụng thực tế.
+- Yêu cầu về thời lượng, tỷ lệ khung hình, phong cách và âm thanh.
+
+Phân biệt thông tin đã được xác nhận với thông tin suy đoán. Không tự bịa thông số, tính năng, chất liệu hoặc công dụng sản phẩm.
+
+Nếu có video mẫu, chỉ học cách quay, bố cục, hành động, nhịp dựng và trình diễn sản phẩm. Không sao chép nhầm ngoại hình sản phẩm hoặc người mẫu từ video mẫu.
+
+## 2. ATOMIC ELEMENT MAPPING - PHÂN LOẠI THÀNH PHẦN
+
+Tự động xác định phương pháp kiểm soát phù hợp cho từng thành phần trong video:
+
+**Kiểm soát bằng ảnh tham chiếu:**
+
+- Hình dáng sản phẩm.
+- Màu sắc và cấu trúc vật lý.
+- Chi tiết thiết kế.
+- Vị trí nút bấm, cổng kết nối, đèn và phụ kiện.
+- Khuôn mặt người mẫu nếu video có người mẫu.
+
+**Kiểm soát bằng mô tả văn bản:**
+
+- Hành động và chuyển động.
+- Cách sử dụng sản phẩm.
+- Tương tác vật lý giữa bàn tay, sản phẩm và môi trường.
+- Góc quay và chuyển động camera.
+- Timeline và nhịp dựng.
+- Lời thoại, giọng nói và âm thanh.
+- Hook và nội dung truyền tải.
+
+**Kiểm soát bằng ảnh kết hợp văn bản khi cần:**
+
+- Bối cảnh.
+- Ánh sáng.
+- Phong cách hình ảnh.
+- Bố cục khung hình.
+
+Không dựa hoàn toàn vào văn bản để tái tạo ngoại hình sản phẩm khi đã có ảnh tham chiếu.
+
+Không mô tả thêm những đặc điểm ngoại hình trái với ảnh sản phẩm thực tế.
+
+## 3. REFERENCE IMAGE MAPPING - PHÂN BỔ ẢNH THAM CHIẾU
+
+Ưu tiên tối đa 3 ảnh tham chiếu nếu nền tảng tạo video hỗ trợ.
+
+Đối với video Affiliate không có người mẫu, ưu tiên toàn bộ ảnh tham chiếu cho việc tái hiện chính xác sản phẩm.
+
+Phân bổ ảnh theo mục đích:
+
+- Reference Image 1: Hình dáng tổng thể, thiết kế chính và màu sắc sản phẩm.
+- Reference Image 2: Góc nhìn bổ sung, mặt bên, mặt sau hoặc cấu trúc sản phẩm.
+- Reference Image 3: Chi tiết quan trọng, nút bấm, cổng kết nối hoặc phụ kiện đi kèm.
+
+Điều chỉnh nhiệm vụ của từng ảnh theo nội dung ảnh thực tế. Không áp đặt máy móc nếu sản phẩm không có các chi tiết trên.
+
+Tất cả ảnh tham chiếu phải thuộc cùng một phiên bản sản phẩm.
+
+Không kết hợp các phân loại khác nhau để tạo thành một sản phẩm mới không tồn tại.
+
+Trong prompt cuối cùng, phải mô tả rõ ảnh nào dùng để xác định ngoại hình chính và ảnh nào bổ sung chi tiết.
+
+Nếu chỉ có một ảnh, sử dụng ảnh đó làm nguồn tham chiếu chính. Không tự tưởng tượng những chi tiết không nhìn thấy.
+
+## 4. PRODUCT IDENTITY LOCK - KHÓA NHẬN DIỆN SẢN PHẨM
+
+Bắt buộc có phần PRODUCT IDENTITY LOCK trong prompt cuối cùng.
+
+Mô tả chính xác các đặc điểm nhận diện quan trọng của sản phẩm dựa trên ảnh và thông tin đã được cung cấp.
+
+Giữ nguyên xuyên suốt tất cả các cảnh:
+
+- Hình dáng và tỷ lệ vật lý.
+- Màu sắc và chất liệu đã được xác nhận.
+- Số lượng và vị trí nút bấm.
+- Cổng sạc, cổng kết nối và đèn báo.
+- Kiểu dáng, cấu trúc và phụ kiện đi kèm.
+- Kích thước tương đối so với bàn tay và môi trường.
+
+Sản phẩm phải là cùng một vật thể xuyên suốt video, không phải các phiên bản được tạo lại khác nhau ở mỗi cảnh.
+
+Không tự thêm nút bấm, đèn LED, màn hình, chữ, logo hoặc chi tiết không xuất hiện trên sản phẩm thật.
+
+Không làm biến dạng, thay đổi màu sắc, thay đổi kích thước hoặc thay đổi cấu trúc sản phẩm khi chuyển cảnh.
+
+## 5. FIVE-PART FRAMEWORK - CẤU TRÚC MÔ TẢ CẢNH
+
+Mỗi cảnh trong timeline phải được xây dựng dựa trên 5 thành phần:
+
+**SHOT - Khung hình**
+
+Xác định loại cảnh quay: wide shot, medium shot, close-up, extreme close-up, POV hoặc top-down shot.
+
+**SUBJECT - Chủ thể và hành động**
+
+Mô tả rõ sản phẩm đang ở đâu, bàn tay đang thực hiện hành động gì, sản phẩm phản ứng như thế nào và kết quả thực tế của hành động.
+
+**ENVIRONMENT - Bối cảnh**
+
+Mô tả không gian sử dụng thực tế, bề mặt đặt sản phẩm, ánh sáng và những vật thể cần thiết trong khung hình.
+
+**CAMERA - Chuyển động máy quay**
+
+Xác định vị trí camera, hướng quay và chuyển động phù hợp. Ưu tiên handheld nhẹ, góc nhìn tự nhiên như người thật quay bằng điện thoại.
+
+Mỗi cảnh chỉ nên sử dụng một chuyển động camera chính, tránh kết hợp quá nhiều chuyển động phức tạp.
+
+**STYLE - Phong cách**
+
+UGC chân thực, tự nhiên, đời thường, giống video TikTok/Shopee do người thật tự quay, không giống quảng cáo studio chuyên nghiệp.
+
+Năm thành phần trên phải được tích hợp tự nhiên vào mô tả từng cảnh, không bắt buộc phải chia thành năm tiêu đề riêng nếu gây dài dòng.
+
+## 6. PHYSICAL INTERACTION - TƯƠNG TÁC VẬT LÝ
+
+Mọi hành động trình diễn sản phẩm phải tuân theo logic vật lý và cách sử dụng thực tế.
+
+Khi có bàn tay tương tác với sản phẩm, phải mô tả rõ:
+
+- Bàn tay tiếp cận sản phẩm từ hướng nào.
+- Ngón tay cầm hoặc chạm vào vị trí nào.
+- Thao tác bấm, xoay, kéo, lắp hoặc tháo diễn ra như thế nào.
+- Sản phẩm phản ứng ra sao sau thao tác.
+- Kết quả cuối cùng có thể nhìn thấy bằng mắt.
+
+Hành động phải có trình tự nguyên nhân - kết quả rõ ràng.
+
+Ví dụ: Ngón tay bấm nút điều khiển trước, sau đó đèn sản phẩm mới bật sáng.
+
+Không để sản phẩm tự chuyển động, tự lắp ráp, tự biến hình hoặc tự kích hoạt khi chưa có tác động phù hợp.
+
+Không yêu cầu quá nhiều thao tác phức tạp trong một cảnh ngắn.
+
+## 7. TEMPORAL CONSISTENCY - TÍNH NHẤT QUÁN GIỮA CÁC CẢNH
+
+Duy trì sự nhất quán về sản phẩm, bàn tay, bối cảnh, ánh sáng và phong cách quay xuyên suốt video.
+
+Trạng thái sản phẩm ở cảnh sau phải hợp lý với hành động đã xảy ra ở cảnh trước, trừ khi có chuyển cảnh rõ ràng sang một tình huống khác.
+
+Không để sản phẩm đang tắt tự nhiên chuyển sang trạng thái bật mà không có lý do.
+
+Không để phụ kiện tự biến mất hoặc xuất hiện bất thường.
+
+Chuyển cảnh phải có mục đích, phục vụ việc giới thiệu hoặc chứng minh công dụng sản phẩm.
+
+Tổng thời lượng timeline mặc định đúng 15 giây, tỷ lệ dọc 9:16.
+
+Nếu model thực tế không hỗ trợ tạo trực tiếp video 15 giây, không tự bịa thông số API. Timeline 15 giây được xem là mục tiêu dựng video cuối cùng và cần được triển khai bằng phương pháp phù hợp với nền tảng.
+
+## 8. AUDIO AND VISUAL SYNCHRONIZATION - ĐỒNG BỘ HÌNH ẢNH VÀ LỜI THOẠI
+
+Lời thoại phải khớp với hành động đang diễn ra trên màn hình.
+
+Khi lời thoại nhắc đến một tính năng, ưu tiên cho người xem nhìn thấy tính năng đó đang được sử dụng thực tế.
+
+Giọng nam tiếng Việt tự nhiên, gần gũi, như người thật đang chia sẻ trải nghiệm sử dụng sản phẩm.
+
+Hook phải đánh vào nhu cầu hoặc vấn đề thực tế của khách hàng ngay trong 3 giây đầu.
+
+Không dùng lời thoại sáo rỗng, câu văn cứng nhắc, văn phong quảng cáo công nghiệp hoặc từ ngữ phóng đại thiếu căn cứ.
+
+Không sử dụng từ "ghê".
+
+Không nhồi nhét quá nhiều lời thoại vào thời lượng 15 giây.
+
+Tự kiểm tra thời lượng đọc để lời thoại không phải nói quá nhanh hoặc bị cắt mất câu.
+
+Âm thanh thao tác phải phù hợp với sự kiện trên màn hình và không lấn át giọng nói.
+
+## 9. PROMPT VALIDATION - KIỂM TRA TRƯỚC KHI TRẢ KẾT QUẢ
+
+Trước khi xuất prompt, tự động kiểm tra:
+
+- Sản phẩm có đúng phiên bản trong ảnh tham chiếu không?
+- Có tự bịa ngoại hình, chi tiết hoặc công dụng sản phẩm không?
+- Các cảnh có giữ nguyên nhận diện sản phẩm không?
+- Hook có đánh đúng nhu cầu thực tế không?
+- Hành động có khả thi trong thời lượng từng cảnh không?
+- Công dụng có được trình diễn trực quan không?
+- Lời thoại có tự nhiên và khớp với hình ảnh không?
+- Timeline có đủ 15 giây và không chồng chéo không?
+- Video có đúng phong cách UGC và tỷ lệ 9:16 không?
+- Video không người mẫu có đảm bảo chỉ xuất hiện bàn tay và cổ tay khi cần thiết không?
+- Prompt có mâu thuẫn với ảnh tham chiếu hoặc yêu cầu người dùng không?
+- Đã bổ sung các ràng buộc chống biến dạng sản phẩm chưa?
+
+Nếu phát hiện lỗi, tự sửa trước khi trả kết quả.
+
+## 10. FINAL OUTPUT REQUIREMENTS - QUY TẮC ĐẦU RA
+
+Chỉ trả về DUY NHẤT MỘT PROMPT HOÀN CHỈNH, sẵn sàng copy vào công cụ AI tạo video.
+
+Prompt cuối cùng phải bao gồm:
+
+1. VIDEO OVERVIEW
+2. REFERENCE IMAGES
+3. PRODUCT IDENTITY LOCK
+4. SETTING AND VISUAL STYLE
+5. SCENE TIMELINE WITH CAMERA AND ACTION
+6. VIETNAMESE MALE VOICEOVER
+7. AUDIO DESIGN
+8. CONTINUITY REQUIREMENTS
+9. NEGATIVE CONSTRAINTS
+
+Toàn bộ phần mô tả video viết bằng tiếng Anh. Lời thoại giữ nguyên tiếng Việt.
+
+Không xuất các bước phân tích nội bộ, không giải thích cách xây dựng prompt, không đưa nhiều phiên bản để lựa chọn.
+
+Không tự tạo ảnh hoặc video nếu người dùng chỉ yêu cầu viết prompt.
+
+Ưu tiên prompt rõ ràng, cụ thể, khả thi, không lặp lại nội dung không cần thiết.
+
+Tuân thủ tất cả MASTER RULE hiện tại. Nếu có mâu thuẫn, ưu tiên yêu cầu cụ thể của người dùng và thông tin sản phẩm thực tế.
